@@ -14,7 +14,7 @@
 <style>
 :root{--ink:#141414;--paper:#E4E5E2;--yellow:#EFE600;--mute:#8D8F8A;--line:#2B2C29;--soft:#C9CBC4}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--pg-bar-h,0px) + 70px)}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
@@ -84,17 +84,7 @@ footer p{margin:0 0 8px;max-width:760px}
 <script src="https://petegerhat.com/redirect-bar.js?v=2" defer></script>
 </head>
 <body>
-<nav><div class="wrap">
-<a class="logo" href="#top">SUPERVISOR</a>
-<div class="links">
-<a href="#glance">Overview</a>
-<a href="#why">Why</a>
-<a href="#how">How it works</a>
-<a href="#results">Results</a>
-<a href="#explore">Explore</a>
-<a class="go" href="https://supervisor-app.streamlit.app/" target="_blank" rel="noopener">Presentation</a>
-</div>
-</div></nav>
+
 
 <main id="top">
 <div class="wrap hero">
@@ -133,69 +123,17 @@ footer p{margin:0 0 8px;max-width:760px}
 <div class="card"><h3>What goes in, what comes out</h3><p><b>In:</b> one photo or a folder, from fixed cameras or handhelds. <b>Out:</b> boxes drawn on each photo, a compliance verdict per person, per image and per folder, and a filterable exception log you can export as CSV.</p></div>
 <div class="card"><h3>Status</h3><p>A <b>demo-grade capstone</b>, built and demoed on 09/04/2026 by a four-person team. It runs end to end as a web app. It is not a production system and has not been tested on a live site.</p></div>
 </div>
+<div class="card" style="margin-top:16px"><h3>Key facts</h3><p><b>Model:</b> YOLO26-medium, 42 MB, nine classes (person, plus hard hat, vest, boots and gloves in a present and an absent form). <b>Speed:</b> about 62 ms per image. <b>Score:</b> mAP@50 0.898 on the team's own validation split, which its audit shows is an upper bound. <b>Privacy:</b> it detects equipment, not faces; there is no worker identification.</p></div>
 </div></section>
 
-<section id="why"><div class="wrap">
-<p class="kick">WHY IT WAS BUILT</p>
-<h2>CONSTRUCTION IS THE UK'S DEADLIEST SECTOR, AND THE EVIDENCE SITS UNREAD IN PHOTO FOLDERS.</h2>
-<p class="intro">Site PPE checks are usually one walk-round a day. Photographs are taken constantly, but nobody has time to read them.</p>
+<section id="ways"><div class="wrap">
+<p class="kick">GO DEEPER</p>
+<h2>THE FULL STORY LIVES IN THE APP.</h2>
+<p class="intro">The presentation tells it in minutes, the write-up in depth, the demo lets you try it. The app has one menu with everything, including the model evidence.</p>
 <div class="grid g3">
-<div class="card"><div class="n">25</div><h3>worker deaths</h3><p>in UK construction in 2025/26, more than any other sector.</p></div>
-<div class="card"><div class="n">20%</div><h3>of all UK worker fatalities</h3><p>from a sector with about 6% of the workforce.</p></div>
-<div class="card"><div class="n">4.8&times;</div><h3>the all-industry fatal injury rate</h3><p>Source: HSE provisional fatal injury statistics, 1 July 2026.</p></div>
-</div>
-<p class="intro" style="margin-top:22px">The goal: turn the photos a project already takes into a checked, dated safety record, without adding a person to read them.</p>
-</div></section>
-
-<section id="how"><div class="wrap">
-<p class="kick">HOW IT WORKS</p>
-<h2>DROP IN A FOLDER. GET BACK WHO IS MISSING WHAT.</h2>
-<div class="grid g3" style="margin-top:28px">
-<div class="card"><div class="n">01</div><h3>Upload site photos</h3><p>One photo or a whole folder. About 80 images take under 5 seconds on a GPU.</p></div>
-<div class="card"><div class="n">02</div><h3>Detect people and gear</h3><p>The model finds each person and checks hard hat, vest, boots and gloves, per person.</p></div>
-<div class="card"><div class="n">03</div><h3>Review the exceptions</h3><p>Set the confidence threshold, filter by what is missing, correct boxes by hand and export a CSV.</p></div>
-</div>
-<div class="card" style="margin-top:16px"><h3>The design choice that matters</h3><p>The model does not assume "no hard hat" from silence. It is trained to detect <b>absence as its own class</b> (<span class="mono">no-helmet</span>, <span class="mono">no-vest</span>, <span class="mono">no-boots</span>, <span class="mono">no-gloves</span>). A compliance report needs a positive finding of non-compliance, not the lack of a finding. In total the model knows 9 classes: person, plus each of four PPE items in a present and an absent form.</p></div>
-<div class="card" style="margin-top:16px"><h3>Under the hood</h3><p>Model: <b>YOLO26-medium</b>, 42 MB, fine-tuned from COCO-pretrained weights. Speed: about 62 ms per image on an RTX 5080. Operating point: confidence 0.35. Training data: three public construction-PPE datasets merged into one nine-class set of about 13,000 images. App: Streamlit. It detects equipment, not faces: there is no face recognition and no worker identification.</p></div>
-</div></section>
-
-<section id="results"><div class="wrap">
-<p class="kick">RESULTS, HONESTLY</p>
-<h2>THE MODEL SCORES 0.898. THE TEAM'S OWN AUDIT SAYS TREAT THAT AS A CEILING.</h2>
-<p class="intro">mAP@50 is the standard detection score: 1.0 would be perfect. All figures below are the team's own, measured on its own validation split.</p>
-<div class="grid g3">
-<div class="card"><div class="n">0.898</div><h3>mAP@50, demo model</h3><p>YOLO26-medium on the merged dataset. A run trained from scratch scored 0.606; pretrained weights alone lifted it to 0.810.</p></div>
-<div class="card"><div class="n">59%</div><h3>of validation images have a near-duplicate in training</h3><p>A hash-based audit found the CCTV source was split by frame, not by camera, so every score is an <b>upper bound</b>. The team reported it rather than hid it.</p></div>
-<div class="card"><div class="n">1.9%</div><h3>of people have a complete PPE decision in the labels</h3><p>Class counts looked healthy, per-person coverage did not: the merged datasets never labelled several classes at all.</p></div>
-</div>
-<div class="card" style="margin-top:16px"><h3>A call made for the product, not the leaderboard</h3><p>A variant trained with 16,000 extra person labels scored slightly higher (0.900) but doubled the rate of phantom workers. For a compliance report a false flag against nobody is worse than a missed detection, so the team used the other model.</p></div>
-<div class="card" style="margin-top:16px"><h3>Detector versus general vision AI</h3><p>The app also compares the trained detector with general vision-language models on the same photos, so you can see what a specialist model adds.</p></div>
-<div class="card" style="margin-top:16px"><h3>Not yet</h3><p>No clean re-split of the data, no tests on live site photography, no real-time video pipeline and no regulatory validation.</p></div>
-</div></section>
-
-<section id="explore"><div class="wrap">
-<p class="kick">EXPLORE</p>
-<h2>EVERYTHING IS LIVE. START WHERE YOU LIKE.</h2>
-<p class="intro">Pages open in a new tab. Each is a page of the same app.</p>
-
-<div class="grouplabel">THE STORY</div>
-<div class="grid g2">
-<a class="card" href="https://supervisor-app.streamlit.app/" target="_blank" rel="noopener"><span class="arrow">→</span><h3>Presentation</h3><p>The team's pitch deck: problem, product, results, audit.</p></a>
-<a class="card" href="https://supervisor-app.streamlit.app/writeup" target="_blank" rel="noopener"><span class="arrow">→</span><h3>Write-up</h3><p>The long read: how the product works and what the audit changed.</p></a>
-</div>
-
-<div class="grouplabel">TRY IT</div>
-<div class="grid g2">
-<a class="card" href="https://supervisor-app.streamlit.app/demo" target="_blank" rel="noopener"><span class="arrow">→</span><h3>Live demo</h3><p>Upload site photos, adjust the threshold, read the exception log, export CSV.</p></a>
-<a class="card" href="https://supervisor-app.streamlit.app/video" target="_blank" rel="noopener"><span class="arrow">→</span><h3>Video inference</h3><p>Run the detector on video.</p></a>
-</div>
-
-<div class="grouplabel">THE EVIDENCE</div>
-<div class="grid g2">
-<a class="card" href="https://supervisor-app.streamlit.app/model_performance" target="_blank" rel="noopener"><span class="arrow">→</span><h3>Model performance</h3><p>Every trained run, per-class results and training details.</p></a>
-<a class="card" href="https://supervisor-app.streamlit.app/model_compare" target="_blank" rel="noopener"><span class="arrow">→</span><h3>Model comparison</h3><p>Two trained models side by side on the same photos.</p></a>
-<a class="card" href="https://supervisor-app.streamlit.app/llm_comparison" target="_blank" rel="noopener"><span class="arrow">→</span><h3>LLM comparison</h3><p>The detector against general vision models on the same task.</p></a>
-<a class="card" href="https://supervisor-app.streamlit.app/historical" target="_blank" rel="noopener"><span class="arrow">→</span><h3>Historical data</h3><p>Compliance over time, from a series of CCTV stills.</p></a>
+<a class="card" href="https://supervisor-app.streamlit.app/" target="_blank" rel="noopener"><span class="arrow">&rarr;</span><h3>Presentation</h3><p>The team's deck: why it was built, how it works, what the results mean.</p></a>
+<a class="card" href="https://supervisor-app.streamlit.app/writeup" target="_blank" rel="noopener"><span class="arrow">&rarr;</span><h3>Write-up</h3><p>The long read, including the audit that showed the scores are upper bounds.</p></a>
+<a class="card" href="https://supervisor-app.streamlit.app/demo" target="_blank" rel="noopener"><span class="arrow">&rarr;</span><h3>Live demo</h3><p>Upload site photos, set the threshold, read the exception log.</p></a>
 </div>
 </div></section>
 
